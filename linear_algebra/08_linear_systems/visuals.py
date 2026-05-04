@@ -199,14 +199,15 @@ def make_least_squares_line_fit() -> go.Figure:
         )
     )
 
-    for x, y, yh in zip(x_data, y_data, y_hat):
+    for idx, (x, y, yh) in enumerate(zip(x_data, y_data, y_hat)):
+        show_residual_legend = idx == 0
         fig.add_trace(
             go.Scatter(
                 x=[x, x],
                 y=[yh, y],
                 mode="lines",
-                name="residual" if x == x_data[0] else None,
-                showlegend=x == x_data[0],
+                name="residual" if show_residual_legend else None,
+                showlegend=show_residual_legend,
                 line=dict(color="#ff7f0e", width=3, dash="dot"),
             )
         )
