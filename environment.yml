@@ -1,0 +1,14 @@
+name: linalg-av
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy
+  - scipy
+  - matplotlib
+  - jupyter
+  - ipykernel
+  - pip
+  - pip:
+      - plotly
+      - ipywidgets
